@@ -8,7 +8,7 @@
 
 ### This guide will enable you to configure an enterprise class Umee Full Node/Sentry/Validator with Tendermint/Cosmos best practices.
 
-#### We will first start by building on a strong Ubuntu Linux foundation.  Then we will configure our Umee node.  Look at the list to the right
+#### We will first start by building on a strong Ubuntu Linux foundation.  Then we will configure our Umee node.
 
 ## Click here to go to the:  
 [1. Go to the Linux setup and hardening page](https://github.com/lightiv/umee/wiki/Ubuntu-Linux-Install-Guide,-A-Sound-Foundation)
