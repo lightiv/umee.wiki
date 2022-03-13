@@ -11,4 +11,4 @@
 #### We will first start by building on a strong Ubuntu Linux foundation.  Then we will configure our Umee node.  Look at the list to the right
 
 ## Click here to go to the:  
-[1. Go to the Linux setup and hardening page](https://github.com/lightiv/SkyNet/wiki/Ubuntu-Linux-Install-Guide)
+[1. Go to the Linux setup and hardening page](https://github.com/lightiv/umee/wiki/Ubuntu-Linux-Install-Guide,-A-Sound-Foundation)
