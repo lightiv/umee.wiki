@@ -1,5 +1,5 @@
 ![SkyNet | Validators](http://skynet.paullovette.com/wp-content/uploads/2021/03/SkyNet-Full-Logo-1500x500-Twitter-Cover.png)
-[We have harden our Linux installation and now we can begin with our installation](https://github.com/lightiv/SkyNet/wiki/Ubuntu-Linux-Install-Guide)  
+[We have harden our Linux installation and now we can begin with our installation](https://github.com/lightiv/umee/wiki/Ubuntu-Linux-Install-Guide,-A-Sound-Foundation)  
 
 ### CAUTION:
 
