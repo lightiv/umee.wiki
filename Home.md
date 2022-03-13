@@ -1,0 +1,11 @@
+![Umee](https://github.com/umee-network/umee/blob/main/assets/umee-logo.png)
+
+# Welcome to the Umee Wiki by SkyNet | Validators!
+
+### This repository is for all things Umee. 
+
+#### You can help out [SkyNet | Validators](https://www.mintscan.io/umee/validators/umeevaloper18s567a3dxf09q7erpcp8q20dpauugxwx8xsrcc) by delegating to us.  
+
+### This guide will enable you to configure an enterprise class Umee Full Node/Sentry/Validator with Tendermint/Cosmos best practices.
+
+#### We will first start by building on a strong Ubuntu Linux foundation.  Then we will configure our Umee node.  Look at the list to the right
