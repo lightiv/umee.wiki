@@ -105,7 +105,7 @@ Configure some extra client settings:
 
 ***
 
-#### Now you have the option to install a Sentry or Validator node.  Review the following important note regarding the ```config.toml``` configuration and edit it appropriately based on which you are installing.  You will applies these setting after to initialize your node later:
+#### Now you have the option to install a Sentry or Validator node.  Review the following important note regarding the ```config.toml``` configuration and edit it appropriately based on which you are installing.  You will apply these setting after to initialize your node later:
 
 ### Note: 
 
@@ -317,6 +317,99 @@ Restart nginx:
 
 ```sudo systemctl restart ngnix```
 
-This concludes the Sentry configuration.
+This concludes the Sentry configuration. 
+
+## We will start our node later!
 
 ***
+
+### VALIDATOR NODE INSTALL - SENTRY INSTALLATION IS ABOVE THIS SECTION  
+
+#### Create a key for validating
+
+We are going for most secure so we are using a **Ledger Nano S or X** is fine.
+
+**Note:** When using the Ledger to create your keys and validator, you will run all the commands from your personal PC.  Once created you will copy you priv_validator_key.json to your validator server in the cloud.  **YOU NEVER START THE VALIDATOR ON YOUR PERSONAL PC!!!!** This will keep you from double signing!!!!
+
+Install your Ledger as instructed by the Ledger team to your PC.  Install the Cosmos app to your Ledger device using Ledger Live.  If you are Linux, just install the Ledger there.  I use Oracle VirtualBox on my Windows PC to mange this.
+
+**Important:** For the Ledger key there will be no mnemonic or keyring passphrase.  This is all handled on the Ledger. You will need to have the Ledger connected and opened to the Cosmos App to execute transactions from your personal PC.  
+
+Lets create our first key.  Note that I had already created and Umee address with my Ledger and running the following command grabbed it.  
+
+```uumee keys add <GIVE_YOUR_KEY_A_NAME> --ledger```
+
+### Create our Validator 
+
+#### Your RPC node should be fully synced before proceeding with this command!
+
+The command should look like this but I kept getting an error so I just ran ```ummed tendermint show-validator``` and replaced the ```$(umeed tendermint show-validator)``` with the actual key.  See the 'or' below:
+
+```
+umeed tx staking create-validator --amount=1000000uakt --pubkey=$(akash tendermint show-validator) --moniker="<GIVE_YOUR_VALIDATOR_A_NAME>" --chain-id=akashnet-1 --commission-rate="0.10" --commission-max-rate="0.20" --commission-max-change-rate="0.01" --min-self-delegation="1" --fees 5000uakt --ledger --from=<KEY_NAME_YOU_GAVE_ABOVE> --node <THIS_URL_NEEDS_POINT_TO_AN_ACCESSIBLE_RPC_NODE>
+```  
+or  
+```
+umeed tx staking create-validator --amount=1000000uakt --pubkey=akashvalconspub1<ADDRESS> --moniker="<GIVE_YOUR_VALIDATOR_A_NAME>" --chain-id=akashnet-1 --commission-rate="0.10" --commission-max-rate="0.20" --commission-max-change-rate="0.01" --min-self-delegation="1" --fees 5000uakt --ledger --from=<KEY_NAME_YOU_GAVE_ABOVE> --node http://umee-rpc-addr:26657/
+```
+
+The above should have been successful.  If not, reach out to me on Telegram, [@SkyNet_Validators](https://t.me/SkyNet_Validators) and or on our Umee Discord channel, ```#validators-mainnet```  
+
+### Edit our Validator to personalized it
+
+```
+umeed tx staking edit-validator --identity=<KEYBASE_ID> --details "<YOUR_PERSONALIZED_MESSAGE>" --security-contact "<EMAIL_ADDRESS" --website "<WEBSITE>" --fees 5000uakt --ledger --indent --moniker <GIVE_YOUR_VALIDATOR_A_NAME> --from <KEY_NAME_YOU_GAVE_ABOVE> --chain-id akashnet-2 --node http://umee-rpc-addr:26657/
+```
+
+If you want an image for your validator, create an account at https://keybase.io and add a profile picture.  Then add it to the above command ```'--identity='```.  It might take a little bit of time to show in the explorer.
+
+***
+
+### Start Your Node
+
+Our preferred method is to use a service to start the node
+
+Fetch akash location path and use it for 'WorkingDirectory' & 'ExecStart' in the next step
+
+```which akash```
+
+The above command will output the following:
+
+```/usr/bin/akash```
+
+Make akash a system service
+
+```sudo nano /lib/systemd/system/akash.service```
+
+Paste the following into the above akash.service files:  
+
+```
+[Unit]
+Description=Umee Daemon
+After=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+Restart=always
+User=<LOGON_USER_NAME>
+TimeoutStopSec=90s
+LimitNOFILE= 65530
+WorkingDirectory=/usr/bin
+ExecStart=/usr/bin/umee start
+
+[Install]
+WantedBy=multi-user.target  
+```
+
+Enable and start the system service using:  
+```
+sudo systemctl enable umee.service
+sudo systemctl start umee.service
+```
+
+***
+
+With the above configuration you now have a first class validator setup that adheres to Cosmos/Tendermint validator best practices, Ledger Nano secured keys, and NGINIX Rate Control DDoS protection.  Here is SkyNet | Validators network diagram here:
+
+<a href="http://skynet.paullovette.com/wp-content/uploads/2021/03/SkyNet-Asgard-Network-Diagram-Redacted-02-26-21.pdf" target="_blank"> SkyNet | Validators Network Diagram</a>
