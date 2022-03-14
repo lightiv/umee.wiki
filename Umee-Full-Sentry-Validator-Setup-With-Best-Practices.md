@@ -50,14 +50,15 @@ To open/create the file:
 ```nano ~/.bashrc```
 
 ```
-ulimit -n 65530
+ulimit -n 65535
 
-# The following ```go``` statements are option for the optional ```golang``` install below
-export GOPATH=/usr/local/go
-export GOROOT=$GOPATH
-export GOBIN=$GOPATH/bin
+# GoLang
+export GOROOT=/usr/local/go
+export GOPATH=$HOME/go
+export GO111MODULE=on
+export PATH=$PATH:/usr/local/go/bin:$HOME/go/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
 
-export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin:~/bin:/home/<LOGON_USER_NAME>/.local/bin:/usr/local/go/:$GOROOT/bin:$GOPATH/bin:$GOBIN:$PATH"
+# export PATH="$PATH:/usr/local/go/bin:$HOME/go/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin:~/bin:/home/lightiv/.local/bin:/home/lightiv/.hermes/bin:$GOROOT:$GOPATH:$GOBIN:$PATH"
 ```
 
 To save the file:
