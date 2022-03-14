@@ -2,6 +2,8 @@
 
 [We have harden our Linux installation and now we can begin with our installation](https://github.com/lightiv/umee/wiki/Ubuntu-Linux-Install-Guide,-A-Sound-Foundation)  
 
+### NOTE: While this guide may be long, it allows the beginner to run their first Full/Sentry/Validator node.  The contained information is for all levels.
+
 ### CAUTION:
 
 Not ensuring the following caused my validator and sentry to fail during mainnet 1.  This was generally an unknown issue at the time but I was the unlucky one to run into it.  Thanks to "Simo | AC" the issue was correctly identified.  I recommend Intel Cascade Lake (2019) generation of processor or newer.  
