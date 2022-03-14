@@ -2,7 +2,7 @@
 
 [We have harden our Linux installation and now we can begin with our installation](https://github.com/lightiv/umee/wiki/Ubuntu-Linux-Install-Guide,-A-Sound-Foundation)  
 
-### NOTE: While this guide may be long, it allows the beginner to run their first Full/Sentry/Validator node.  The contained information is for all levels.
+### NOTE: While this guide may be long, it allows the beginner to run their first Full/Sentry/Validator node.  The information contained is for all levels.
 
 ### CAUTION:
 
