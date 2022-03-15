@@ -108,5 +108,17 @@ WantedBy=multi-user.target" > $HOME/peggod.service
 $ sudo mv $HOME/peggod.service /etc/systemd/system
 ```
 
+Now enable the PEGGOD service to start no Linux startup
+
+```
+sudo systemctl daemon-reload
+sudo systemctl enable peggod
+sudo systemctl restart peggod
+```
+
+You can check the status by running:
+```
+sudo jounalctl -fu peggod
+```
 
 
