@@ -415,3 +415,5 @@ sudo systemctl start umee.service
 With the above configuration you now have a first class validator setup that adheres to Cosmos/Tendermint validator best practices, Ledger Nano secured keys, and NGINIX Rate Control DDoS protection.  Here is SkyNet | Validators network diagram here:
 
 <a href="http://skynet.paullovette.com/wp-content/uploads/2021/03/SkyNet-Asgard-Network-Diagram-Redacted-02-26-21.pdf" target="_blank"> SkyNet | Validators Network Diagram</a>
+
+[GO -> Umee Gravity Bridge Installation Guide.](https://github.com/lightiv/umee/wiki/Umee-Full-Sentry-Validator-Setup-With-Best-Practices)
