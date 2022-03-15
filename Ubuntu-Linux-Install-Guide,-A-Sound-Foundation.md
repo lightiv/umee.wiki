@@ -298,4 +298,4 @@ source .profile
 
 #### Now that Linux is setup and hardened, lets move to the next step.  Configure an enterprise class Umee Full/Sentry/Validator secured by best practice network architecture, Ledger Nano based keys and NGINX Rate Control DDoS protection:  
 
-[GO -> Akash Validator Installation Guide OR other Cosmos Validator installation guide.  Applicable to all Cosmos SDK Sentries/Validators](https://github.com/lightiv/SkyNet/wiki/Validator-Sentry-Setup-With-Best-Practice)
+[GO -> Umee Full/Sentry/Validator node Installation Guide.](https://github.com/lightiv/umee/wiki/Umee-Full-Sentry-Validator-Setup-With-Best-Practices)
