@@ -53,11 +53,76 @@ To send the following transaction, your node must be synced with the umee-1 netw
 umeed tx gravity set-orchestrator-address VALIDATOR_OPERATOR_ADDRESS ORCHESTRATOR_ADDRESS ETHEREUM_ADDRESS --chain-id="umee-1" --from=<key-name>
 ```
 
-### Install Geth Lite Client
+### Install Geth Lite (Ethereum) Client 
+
+You can download the latest Geth version from [geth.ethereum.org/downloads/](https://geth.ethereum.org/downloads/)
+
 ```
-Steps Here!
+cd ~; wget https://gethstore.blob.core.windows.net/builds/geth-linux-amd64-1.10.16-20356e57.tar.gz
+
+tar -C ~/ -xzf geth-linux-amd64-1.10.16-20356e57.tar.gz
+
+sudo mv geth-linux-amd64-1.10.16-20356e57/geth /usr/bin
+
+# Verify instalaion
+geth version
 ```
-Allow Geth to sync
+
+### This should return:
+
+```
+Geth
+Version: 1.10.16-stable
+Git Commit: 20356e57b119b4e70ce47665a71964434e15200d
+Git Commit Date: 20220215
+Architecture: amd64
+Go Version: go1.17.5
+Operating System: linux
+GOPATH=/home/lightiv/go
+GOROOT=/usr/local/go
+```
+
+Let's do a little cleanup
+
+```
+rm ~/geth-linux-amd64-1.10.16-20356e57.tar.gz  
+
+rm -rf ~/geth-linux-amd64-1.10.16-20356e57  
+```
+
+Create a system service to start Geth when Linux loads
+
+```
+sudo nano /lib/systemd/system/geth.service
+
+[Unit]
+Description=Geth node
+After=online.target
+
+[Service]
+Type=root
+User=root
+ExecStart=/usr/bin/geth --syncmode "light" --http ...
+Restart=on-failure
+RestartSec=3
+LimitNOFILE=4096
+
+[Install]
+WantedBy=multi-user.target
+
+# Save with the following
+
+CTRL+O; CTRL+X
+```
+
+Enable and start the Geth serive
+```
+sudo systemctl daemon-reload
+sudo systemctl enable geth
+sudo systemctl start geth
+```
+
+Allow Geth to sync (take a 30 minute break)
 
 ### Create A Free Alchemy.com Account
 
