@@ -11,6 +11,6 @@
 #### We will first start by building on a strong Ubuntu Linux foundation.  Then we will configure our Umee node.
 
 ## Click here to go to the:  
-[1. Go to the Linux setup and hardening page](https://github.com/lightiv/umee/wiki/Ubuntu-Linux-Install-Guide,-A-Sound-Foundation)  
-[2. Go to the Umee Full/Sentry/Validator setup page](https://github.com/lightiv/umee/wiki/Umee-Full-Sentry-Validator-Setup-With-Best-Practices)  
-[3. Go to the Umee Gravity Bridge setup page](https://github.com/lightiv/umee/wiki/Ubuntu-Linux-Install-Guide,-A-Sound-Foundation)  
+[1. Linux setup and hardening page](https://github.com/lightiv/umee/wiki/Ubuntu-Linux-Install-Guide,-A-Sound-Foundation)  
+[2. Umee Full/Sentry/Validator setup page](https://github.com/lightiv/umee/wiki/Umee-Full-Sentry-Validator-Setup-With-Best-Practices)  
+[3. Umee Gravity Bridge setup page](https://github.com/lightiv/umee/wiki/Umee-Gravity-Bridge-Setup)  
