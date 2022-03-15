@@ -12,3 +12,5 @@
 
 ## Click here to go to the:  
 [1. Go to the Linux setup and hardening page](https://github.com/lightiv/umee/wiki/Ubuntu-Linux-Install-Guide,-A-Sound-Foundation)
+[2. Go to the Linux setup and hardening page](https://github.com/lightiv/umee/wiki/Ubuntu-Linux-Install-Guide,-A-Sound-Foundation)
+[3. Go to the Linux setup and hardening page](https://github.com/lightiv/umee/wiki/Ubuntu-Linux-Install-Guide,-A-Sound-Foundation)
