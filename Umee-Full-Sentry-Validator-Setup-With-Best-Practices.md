@@ -416,4 +416,6 @@ With the above configuration you now have a first class validator setup that adh
 
 <a href="http://skynet.paullovette.com/wp-content/uploads/2021/03/SkyNet-Asgard-Network-Diagram-Redacted-02-26-21.pdf" target="_blank"> SkyNet | Validators Network Diagram</a>
 
-[GO -> Umee Gravity Bridge Installation Guide.](https://github.com/lightiv/umee/wiki/Umee-Full-Sentry-Validator-Setup-With-Best-Practices)
+### Setup Umee Gravity Bridge:
+
+[GO -> Umee Gravity Bridge Installation Guide.](https://github.com/lightiv/umee/wiki/Umee-Gravity-Bridge-Setup)
