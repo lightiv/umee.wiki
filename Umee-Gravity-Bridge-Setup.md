@@ -185,4 +185,7 @@ You can check the status by running:
 sudo jounalctl -fu peggod
 ```
 
+***
+
+## At this point you should have your validator and peggo configured.  Welcome to the Umee family
 
