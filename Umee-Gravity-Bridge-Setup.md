@@ -86,7 +86,6 @@ Let's do a little cleanup
 
 ```
 rm ~/geth-linux-amd64-1.10.16-20356e57.tar.gz  
-
 rm -rf ~/geth-linux-amd64-1.10.16-20356e57  
 ```
 
