@@ -348,11 +348,11 @@ Lets create our first key.  Note that I had already created and Umee address wit
 The command should look like this but I kept getting an error so I just ran ```ummed tendermint show-validator``` and replaced the ```$(umeed tendermint show-validator)``` with the actual key.  See the 'or' below:
 
 ```
-umeed tx staking create-validator --amount=1000000uakt --pubkey=$(akash tendermint show-validator) --moniker="<GIVE_YOUR_VALIDATOR_A_NAME>" --chain-id=akashnet-1 --commission-rate="0.10" --commission-max-rate="0.20" --commission-max-change-rate="0.01" --min-self-delegation="1" --fees 5000uakt --ledger --from=<KEY_NAME_YOU_GAVE_ABOVE> --node <THIS_URL_NEEDS_POINT_TO_AN_ACCESSIBLE_RPC_NODE>
+umeed tx staking create-validator --amount=1000000uakt --pubkey=$(umee tendermint show-validator) --moniker="<GIVE_YOUR_VALIDATOR_A_NAME>" --chain-id=umeenet-1 --commission-rate="0.10" --commission-max-rate="0.20" --commission-max-change-rate="0.01" --min-self-delegation="1" --fees 5000uakt --ledger --from=<KEY_NAME_YOU_GAVE_ABOVE> --node <THIS_URL_NEEDS_POINT_TO_AN_ACCESSIBLE_RPC_NODE>
 ```  
 or  
 ```
-umeed tx staking create-validator --amount=1000000uakt --pubkey=akashvalconspub1<ADDRESS> --moniker="<GIVE_YOUR_VALIDATOR_A_NAME>" --chain-id=akashnet-1 --commission-rate="0.10" --commission-max-rate="0.20" --commission-max-change-rate="0.01" --min-self-delegation="1" --fees 5000uakt --ledger --from=<KEY_NAME_YOU_GAVE_ABOVE> --node http://umee-rpc-addr:26657/
+umeed tx staking create-validator --amount=1000000uakt --pubkey=umeevalconspub1<ADDRESS> --moniker="<GIVE_YOUR_VALIDATOR_A_NAME>" --chain-id=umeenet-1 --commission-rate="0.10" --commission-max-rate="0.20" --commission-max-change-rate="0.01" --min-self-delegation="1" --fees 5000uakt --ledger --from=<KEY_NAME_YOU_GAVE_ABOVE> --node http://umee-rpc-addr:26657/
 ```
 
 The above should have been successful.  If not, reach out to me on Telegram, [@SkyNet_Validators](https://t.me/SkyNet_Validators) and or on our Umee Discord channel, ```#validators-mainnet```  
@@ -360,7 +360,7 @@ The above should have been successful.  If not, reach out to me on Telegram, [@S
 ### Edit our Validator to personalized it
 
 ```
-umeed tx staking edit-validator --identity=<KEYBASE_ID> --details "<YOUR_PERSONALIZED_MESSAGE>" --security-contact "<EMAIL_ADDRESS" --website "<WEBSITE>" --fees 5000uakt --ledger --indent --moniker <GIVE_YOUR_VALIDATOR_A_NAME> --from <KEY_NAME_YOU_GAVE_ABOVE> --chain-id akashnet-2 --node http://umee-rpc-addr:26657/
+umeed tx staking edit-validator --identity=<KEYBASE_ID> --details "<YOUR_PERSONALIZED_MESSAGE>" --security-contact "<EMAIL_ADDRESS" --website "<WEBSITE>" --fees 5000uakt --ledger --indent --moniker <GIVE_YOUR_VALIDATOR_A_NAME> --from <KEY_NAME_YOU_GAVE_ABOVE> --chain-id umeenet-2 --node http://umee-rpc-addr:26657/
 ```
 
 If you want an image for your validator, create an account at https://keybase.io and add a profile picture.  Then add it to the above command ```'--identity='```.  It might take a little bit of time to show in the explorer.
@@ -371,19 +371,19 @@ If you want an image for your validator, create an account at https://keybase.io
 
 Our preferred method is to use a service to start the node
 
-Fetch akash location path and use it for 'WorkingDirectory' & 'ExecStart' in the next step
+Fetch umee location path and use it for 'WorkingDirectory' & 'ExecStart' in the next step
 
-```which akash```
+```which umee```
 
 The above command will output the following:
 
-```/usr/bin/akash```
+```/usr/bin/umee```
 
-Make akash a system service
+Make umee a system service
 
-```sudo nano /lib/systemd/system/akash.service```
+```sudo nano /lib/systemd/system/umee.service```
 
-Paste the following into the above akash.service files:  
+Paste the following into the above umee.service files:  
 
 ```
 [Unit]
